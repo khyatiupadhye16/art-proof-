@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>art-proof · proof-of-authenticity explorer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>art-proof</h1>
+        <p class="tagline">
+          A public, read-only explorer for the <code>art-proof</code> Midnight contract —
+          minted <em>proof-of-authenticity certificates</em> for digital artwork.
+        </p>
+      </div>
+      <div id="status-pill" class="pill pill-pending">connecting…</div>
+    </header>
+
+    <main>
+      <section class="panel" id="contract-panel">
+        <h2>contract</h2>
+        <dl class="facts">
+          <div><dt>address</dt><dd id="c-address">—</dd></div>
+          <div><dt>total certificates</dt><dd id="c-total">—</dd></div>
+          <div><dt>network</dt><dd id="c-network">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>verify a certificate</h2>
+        <form id="verify-form" class="row">
+          <input id="verify-certid" placeholder="certificate id (e.g. cert-001)" autocomplete="off" />
+          <button type="submit">look up on-chain</button>
+        </form>
+        <pre id="verify-result" class="result hidden"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>authenticate an artwork file</h2>
+        <p class="hint">
+          Select a local file. Its SHA-256 digest is computed <strong>in your browser</strong>
+          (<code>crypto.subtle</code>) and matched against the certificate digests forged to
+          this gateway. Matching a digest proves the file is byte-for-byte the artwork that was
+          notarized — without uploading the file anywhere.
+        </p>
+        <input id="file-input" type="file" />
+        <pre id="verify-digest-result" class="output hidden"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>certificates on-chain</h2>
+        <p class="hint" id="indexed-hint">Loading…</p>
+        <table id="certs-table" class="certs hidden">
+          <thead>
+            <tr><th>id</th><th>title</th><th>artist</th><th>owner</th><th>digest</th><th>status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
